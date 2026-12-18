@@ -332,19 +332,13 @@
 }
 
 /* ── Apparitions (v-alt-reveal) ──────────────────────────────────────────── */
+/* Un fondu d'opacité seul : AUCUN FLOU DE MOUVEMENT ni glissement (décision du 18/12/2026). */
 .alt-reveal {
   opacity: 0;
-  transform: translateY(24px);
-  filter: blur(8px);
 }
 .alt-reveal.is-in {
   opacity: 1;
-  transform: none;
-  filter: none;
-  transition:
-    opacity calc(0.8s * var(--alt-motion)) var(--alt-ease-out),
-    transform calc(0.8s * var(--alt-motion)) var(--alt-ease-out),
-    filter calc(0.8s * var(--alt-motion)) var(--alt-ease-out);
+  transition: opacity calc(0.4s * var(--alt-motion)) var(--alt-ease-out);
   transition-delay: calc(var(--alt-reveal-i, 0) * 60ms * var(--alt-motion));
 }
 
@@ -365,8 +359,8 @@
   to { background-position-y: 64px; }
 }
 @keyframes alt-pop-in {
-  from { opacity: 0; transform: translateY(-6px) scale(0.97); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes alt-drawer-in {
   from { transform: translateX(100%); }

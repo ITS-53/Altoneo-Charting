@@ -130,8 +130,8 @@ module.exports = {
       keyframes: {
         // Altonéo Next (dupliquées dans next.css pour les pages sans Tailwind)
         "alt-pop-in": {
-          from: { opacity: "0", transform: "translateY(-6px) scale(0.97)", filter: "blur(4px)" },
-          to: { opacity: "1", transform: "none", filter: "none" },
+          from: { opacity: "0", transform: "translateY(-6px) scale(0.97)" },
+          to: { opacity: "1", transform: "none" },
         },
         "alt-pulse-ring": {
           "0%": { boxShadow: "0 0 0 0 rgb(46 230 166 / 0.55)" },
