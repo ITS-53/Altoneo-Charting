@@ -16,6 +16,11 @@ Les messages de commit suivent les [Conventional Commits](https://www.convention
 
 ### Modifications
 
+- **Plus aucun flou de mouvement** (décision du 18/12/2026 : au défilement, les éléments semblaient
+  se décaler) : `v-alt-reveal` devient un fondu d'opacité seul (sans flou ni glissement, 0,4 s) ;
+  `alt-pop-in` (CSS et preset Tailwind) ne floute plus ; les aurores d'`AltAurora` ne dérivent plus
+  (calque flouté à 90 px animé en permanence derrière les cartes en verre). Les applications
+  n'affichent plus `AltAurora`.
 - Storybook retiré (`storybook`, `@storybook/*` : 5 dépendances directes, ~3 100 lignes de lockfile en
   moins) ; `.storybook/` et `Introduction.mdx` supprimés (l'introduction devient l'accueil du playground).
 - CI et GitHub Pages construisent et publient le playground (`playground-dist/`).

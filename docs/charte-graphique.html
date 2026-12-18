@@ -169,15 +169,15 @@ a { color: rgb(var(--alt-neon-cyan)); }
 .alt-field.is-error { border-color: rgb(var(--alt-sev-critical) / 0.7); }
 .alt-field.is-error:focus { box-shadow: 0 0 0 3px rgb(var(--alt-sev-critical) / 0.15); }
 .alt-field.is-success { border-color: rgb(var(--alt-neon-mint) / 0.7); }
-.alt-reveal { opacity: 0; transform: translateY(24px); filter: blur(8px); }
-.alt-reveal.is-in { opacity: 1; transform: none; filter: none; transition: opacity calc(0.8s * var(--alt-motion)) var(--alt-ease-out), transform calc(0.8s * var(--alt-motion)) var(--alt-ease-out), filter calc(0.8s * var(--alt-motion)) var(--alt-ease-out); transition-delay: calc(var(--alt-reveal-i, 0) * 60ms * var(--alt-motion)); }
+.alt-reveal { opacity: 0; }
+.alt-reveal.is-in { opacity: 1; transition: opacity calc(0.4s * var(--alt-motion)) var(--alt-ease-out); transition-delay: calc(var(--alt-reveal-i, 0) * 60ms * var(--alt-motion)); }
 .alt-pulse { animation: alt-pulse-ring 1.8s ease-out infinite; }
 
 @keyframes alt-shine-sweep { 0% { left: -45%; } 35%, 100% { left: 130%; } }
 @keyframes alt-float { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(var(--alt-float-x, 6%), var(--alt-float-y, -6%), 0) scale(var(--alt-float-s, 1.08)); } }
 @keyframes alt-pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(var(--alt-accent, var(--alt-neon-mint)) / 0.55); } 100% { box-shadow: 0 0 0 10px rgb(var(--alt-accent, var(--alt-neon-mint)) / 0); } }
 @keyframes alt-grid-scroll { to { background-position-y: 64px; } }
-@keyframes alt-pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes alt-pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes alt-drawer-in { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes altoneo-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes altoneo-toast-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
@@ -191,10 +191,10 @@ a { color: rgb(var(--alt-neon-cyan)); }
 
 /* ── Fond vivant (AltAurora / BackgroundFx) ───────────────────────── */
 .fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: rgb(var(--alt-ink-950)); pointer-events: none; }
-.fx .aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: calc(0.55 * var(--alt-glow) + 0.08); animation: alt-float calc(20s / max(var(--alt-motion), 0.01)) ease-in-out infinite; }
+.fx .aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: calc(0.55 * var(--alt-glow) + 0.08); }
 .fx .a { width: 55vw; height: 55vw; left: -12vw; top: -18vw; background: radial-gradient(circle, rgb(var(--alt-azure)) 0%, transparent 65%); --alt-float-x: 18%; --alt-float-y: -12%; --alt-float-s: 1.15; }
-.fx .b { width: 45vw; height: 45vw; right: -10vw; top: 10vh; background: radial-gradient(circle, rgb(var(--alt-gold) / 0.55) 0%, transparent 60%); --alt-float-x: -22%; --alt-float-y: 14%; --alt-float-s: 0.9; animation-duration: calc(22s / max(var(--alt-motion), 0.01)); }
-.fx .c { width: 50vw; height: 40vw; left: 25vw; bottom: -25vw; background: radial-gradient(circle, rgb(var(--alt-neon-violet) / 0.5) 0%, transparent 60%); --alt-float-x: 10%; --alt-float-y: 20%; --alt-float-s: 1; animation-duration: calc(26s / max(var(--alt-motion), 0.01)); }
+.fx .b { width: 45vw; height: 45vw; right: -10vw; top: 10vh; background: radial-gradient(circle, rgb(var(--alt-gold) / 0.55) 0%, transparent 60%); --alt-float-x: -22%; --alt-float-y: 14%; --alt-float-s: 0.9; }
+.fx .c { width: 50vw; height: 40vw; left: 25vw; bottom: -25vw; background: radial-gradient(circle, rgb(var(--alt-neon-violet) / 0.5) 0%, transparent 60%); --alt-float-x: 10%; --alt-float-y: 20%; --alt-float-s: 1; }
 .fx .grid-wrap { position: absolute; inset: auto 0 0 0; height: 60vh; perspective: 600px; -webkit-mask-image: linear-gradient(to top, black 10%, transparent 90%); mask-image: linear-gradient(to top, black 10%, transparent 90%); }
 .fx .grid-plane { position: absolute; inset: -50% -50% 0 -50%; transform: rotateX(62deg); transform-origin: bottom; background-image: linear-gradient(rgb(var(--alt-neon-cyan) / var(--alt-grid-alpha)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--alt-neon-cyan) / var(--alt-grid-alpha)) 1px, transparent 1px); background-size: 64px 64px; animation: alt-grid-scroll 4s linear infinite; }
 .fx .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, transparent 40%, rgb(var(--alt-ink-950) / 0.85) 100%); }
@@ -666,7 +666,7 @@ pre.code .a { color: rgb(var(--alt-gold)); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .alt-reveal { opacity: 1; transform: none; filter: none; }
+  .alt-reveal { opacity: 1; }
   html { scroll-behavior: auto; }
 }
 </style>
@@ -1007,11 +1007,10 @@ pre.code .a { color: rgb(var(--alt-gold)); }
                 <tr><td class="mono">150 ms</td><td>ease-out</td><td>Couleur de survol, apparition d'une alerte (<code>altoneo-fade-in</code>)</td></tr>
                 <tr><td class="mono">200–220 ms</td><td>out-expo</td><td>Bouton pressé, menu (<code>alt-pop-in</code>), toast (<code>altoneo-toast-in</code>), infobulle</td></tr>
                 <tr><td class="mono">320–420 ms</td><td>out-expo / spring</td><td>Transition de page, onglet, interrupteur, montée d'une tuile, tiroir</td></tr>
-                <tr><td class="mono">800 ms + 60 ms × i</td><td>out-expo</td><td>Entrée en cascade des blocs d'une vue (<code>v-alt-reveal</code>)</td></tr>
+                <tr><td class="mono">400 ms + 60 ms × i</td><td>out-expo</td><td>Entrée en cascade des blocs d'une vue (<code>v-alt-reveal</code>) : fondu d'opacité seul, jamais de flou</td></tr>
                 <tr><td class="mono">900 ms</td><td>out-expo</td><td>Reflet au survol, barre de progression</td></tr>
                 <tr><td class="mono">1,6 s</td><td>expo.out</td><td>Compteur d'une note (<code>useCountUp</code>, anneau de note)</td></tr>
                 <tr><td class="mono">1,8 – 7 s ∞</td><td>linéaire / sinus</td><td>Pulsation, reflet périodique, rang S</td></tr>
-                <tr><td class="mono">18 – 26 s ∞</td><td>sinus aller-retour</td><td>Dérive des aurores du fond</td></tr>
               </tbody>
             </table>
           </div>
@@ -1637,15 +1636,14 @@ app.use(AltoneoUI) <span class="c">// composants + v-alt-*</span></pre></div>
 
   /* ── Bibliothèque d'animations ─────────────────────────────── */
   const lib = [
-    ['alt-pop-in', 'Menu, popover, modale', '0,22 s · out-expo', (s) => { s.innerHTML = '<div class="mini-card alt-glass-hi"><b>Menu</b>Apparition avec flou</div>'; return $('.mini-card', s).animate([{ opacity: 0, transform: 'translateY(-6px) scale(.97)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }) }],
+    ['alt-pop-in', 'Menu, popover, modale', '0,22 s · out-expo', (s) => { s.innerHTML = '<div class="mini-card alt-glass-hi"><b>Menu</b>Apparition sans flou</div>'; return $('.mini-card', s).animate([{ opacity: 0, transform: 'translateY(-6px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }) }],
     ['altoneo-fade-in', 'Alerte, contenu d\'onglet (v0.1)', '0,15 s · ease-out', (s) => { s.innerHTML = '<div class="alert" style="--c: var(--alt-azure-bright);animation:none;width:80%">' + svg('info') + '<div><div class="t">Mise à jour</div><div class="d">Nouvelle version</div></div></div>'; return s.firstChild.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'ease-out', fill: 'both' }) }],
     ['altoneo-toast-in', 'Notification (v0.1)', '0,2 s · ease-out', (s) => { s.innerHTML = '<div class="mini-card alt-glass-hi" style="width:190px"><b style="color:rgb(var(--alt-neon-mint))">Enregistré</b>Glisse depuis la droite</div>'; return s.firstChild.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out', fill: 'both' }) }],
     ['alt-drawer-in', 'Tiroir latéral', '0,42 s · out-expo', (s) => { s.innerHTML = '<div class="alt-glass-hi" style="position:absolute;right:0;top:0;bottom:0;width:45%;border-radius:12px 0 0 12px;padding:12px;font-size:12px"><b class="alt-display">Constat</b><br><span class="muted">Détail</span></div>'; return s.firstChild.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }) }],
     ['alt-pulse-ring', 'État vivant (en service)', '1,8 s ∞ · ease-out', (s) => { s.innerHTML = '<span class="health" style="--c: var(--alt-neon-mint);font-size:14px"><span class="dot alt-pulse" style="width:12px;height:12px"></span>En service</span>' }],
-    ['alt-float', 'Aurores du fond', '20 s ∞ · sinus', (s) => { s.innerHTML = '<div style="width:110px;height:110px;border-radius:50%;filter:blur(24px);background:radial-gradient(circle,rgb(var(--alt-gold)/.7),transparent 65%);animation:alt-float calc(4s / max(var(--alt-motion),.01)) ease-in-out infinite;--alt-float-x:40%;--alt-float-y:-20%;--alt-float-s:1.2"></div>' }],
     ['alt-shine-sweep', 'Reflet périodique', '7 s ∞ · cubic(.45,0,.2,1)', (s) => { s.innerHTML = '<div class="alt-glass" style="position:relative;overflow:hidden;width:80%;height:70px;display:grid;place-items:center"><div class="alt-shine"></div><span class="alt-display alt-text-gold" style="font-size:22px">86 / 100</span></div>' }],
     ['alt-grid-scroll', 'Grille en perspective', '4 s ∞ · linéaire', (s) => { s.innerHTML = '<div style="position:absolute;inset:0;perspective:260px;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)"><div style="position:absolute;inset:-50% -50% 0 -50%;transform:rotateX(62deg);transform-origin:bottom;background-image:linear-gradient(rgb(var(--alt-neon-cyan)/.35) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--alt-neon-cyan)/.35) 1px,transparent 1px);background-size:32px 32px;animation:alt-grid-scroll calc(2s / max(var(--alt-motion),.01)) linear infinite"></div></div>' }],
-    ['v-alt-reveal', 'Entrée en cascade d\'une vue', '0,8 s + 60 ms × i', (s) => { s.innerHTML = '<div class="reveal-stage">' + '<div></div>'.repeat(8) + '</div>'; const kids = $$('.reveal-stage > div', s); kids.forEach((k, i) => k.animate([{ opacity: 0, transform: 'translateY(24px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 800, delay: i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' })) }],
+    ['v-alt-reveal', 'Entrée en cascade d\'une vue', '0,4 s + 60 ms × i', (s) => { s.innerHTML = '<div class="reveal-stage">' + '<div></div>'.repeat(8) + '</div>'; const kids = $$('.reveal-stage > div', s); kids.forEach((k, i) => k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: i * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' })) }],
     ['useCountUp', 'Chiffre qui se calcule', '1,6 s · expo.out', (s) => { s.innerHTML = '<span class="alt-display tnum" style="font-size:44px">0</span>'; const n = s.firstChild, m = motion(), t0 = performance.now(); if (!m) { n.textContent = '1 284'; return } const st = (t) => { const p = Math.min(1, (t - t0) / (1600 * m)); n.textContent = Math.round(1284 * (1 - 2 ** (-10 * p))).toLocaleString('fr-FR'); if (p < 1) requestAnimationFrame(st) }; requestAnimationFrame(st) }],
     ['s-unlock', 'Déblocage du rang S', '0,8 s · cubic(.2,1.6,.4,1)', (s) => { s.innerHTML = '<span class="grade-s" style="font-size:20px;padding:6px 14px;border-radius:12px">' + STAR.replace('<svg', '<svg style="width:16px;height:16px"') + 'RANG S</span>'; return s.firstChild.animate([{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.2,1.6,.4,1)', fill: 'both' }) }],
     ['mod-in', 'Lignes et modules (Aud\'IT)', '0,4 s + 25 ms × i', (s) => { s.innerHTML = '<div class="stack" style="width:80%;gap:5px">' + [0, 1, 2].map((i) => `<div class="mod-card" style="--i:${i * 3};padding:6px 10px;font-size:12px"><span class="mod-dot ${i === 2 ? 'is-err' : 'is-ok'}"></span>Module ${i + 1}</div>`).join('') + '</div>' }],
